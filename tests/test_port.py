@@ -3,7 +3,7 @@
 Run with:
     python run_tests.py
 
-13 tests covering:
+16 tests covering:
 - FNV1a-64 canary (matches the fleet canary 0x24a555471370b18d)
 - Port creation across all four projections
 - Session emit witnesses (LOAD + WALK + STITCH + SAVE)
@@ -51,6 +51,7 @@ def test_fnv1a_64_canary():
     assert h == 0xCBF29CE484222325
     h2 = fnv1a_64(b"hi")
     assert h2 != h  # different input, different hash
+    assert fnv1a_64("café Δ 日本語".encode("utf-8")) == 0x24A555471370B18D
 
 
 def test_port_vendor_round_trip():

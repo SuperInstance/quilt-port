@@ -74,8 +74,8 @@ python3 run_tests.py
 # Canary check (polyformalism)
 python3 canary.py
 
-# Specific test
-python3 tests/test_port.py::test_session_emits_witnesses
+# Specific test (needs: pip install -e ".[dev]")
+pytest tests/test_port.py::test_session_emits_witnesses
 ```
 
 Expected: 16/16 tests pass, canary = `0x24a555471370b18d`.

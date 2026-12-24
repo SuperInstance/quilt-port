@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from .port import Port, PortSession, PortReceipt, Projection
 from .projections import esp32, python, web, ideation
+from .projections.ideation import IdeationPort
 from .billing import cost_plus
 from .runtime import cloudflare, local
 
@@ -24,6 +25,7 @@ __all__ = [
     "PortSession",
     "PortReceipt",
     "Projection",
+    "IdeationPort",
     # Projections
     "esp32",
     "python",
