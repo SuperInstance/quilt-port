@@ -91,6 +91,7 @@ class Port:
     witness_chain: WitnessChain = field(init=False)
 
     def __post_init__(self):
+        self.projection = Projection(self.projection)  # accept "python" too
         object.__setattr__(self, 'witness_chain',
                           WitnessChain(substrate_id=f"port_{self.user_id}"))
 
